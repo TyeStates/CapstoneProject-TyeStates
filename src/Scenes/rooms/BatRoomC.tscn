@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://san0rjut30gx"]
+
+[ext_resource type="Script" uid="uid://brp171qvmxx4o" path="res://src/scripts/Room.gd" id="1_10r1i"]
+[ext_resource type="Texture2D" uid="uid://ck2eh4rc4txar" path="res://src/Sprites/FloorSectionB.png" id="2_fehuh"]
+[ext_resource type="Texture2D" uid="uid://dgjna2sb1ca2w" path="res://src/Sprites/Top_wall.png" id="3_e4vip"]
+[ext_resource type="Texture2D" uid="uid://cgj8c1g2tji86" path="res://src/Sprites/southwall.png" id="4_ytnwx"]
+[ext_resource type="Texture2D" uid="uid://bcl0qsnarohxx" path="res://src/Sprites/eastwall.png" id="5_627vu"]
+[ext_resource type="Texture2D" uid="uid://bcf2mht1vght7" path="res://src/Sprites/westwall.png" id="6_wpd8p"]
+[ext_resource type="PackedScene" uid="uid://botvftfdddlfp" path="res://src/Scenes/Door.tscn" id="7_vcudl"]
+[ext_resource type="PackedScene" uid="uid://e4ki8o21vsca" path="res://src/Scenes/bat.tscn" id="8_h2onw"]
+[ext_resource type="PackedScene" uid="uid://c5wqrfk5hojni" path="res://src/Scenes/rock.tscn" id="9_fehuh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bdnbi"]
+size = Vector2(2912.5, 409)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bdpto"]
+size = Vector2(3213, 115.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s71eb"]
+size = Vector2(256.5, 2278)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fxeo1"]
+size = Vector2(255, 2252)
+
+[node name="BatRoomC" type="Node2D" unique_id=454191305]
+script = ExtResource("1_10r1i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1482160933]
+position = Vector2(1704, 1270.4999)
+scale = Vector2(3.375, 3.2129629)
+texture = ExtResource("2_fehuh")
+
+[node name="WallNorth" type="StaticBody2D" parent="." unique_id=2115792482]
+
+[node name="Sprite2D" type="Sprite2D" parent="WallNorth" unique_id=1086638006]
+position = Vector2(1657.25, 271)
+scale = Vector2(3.4693282, 1)
+texture = ExtResource("3_e4vip")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallNorth" unique_id=2045720322]
+position = Vector2(1697.75, 204.5)
+shape = SubResource("RectangleShape2D_bdnbi")
+
+[node name="WallSouth" type="StaticBody2D" parent="." unique_id=1229860943]
+
+[node name="Sprite2D" type="Sprite2D" parent="WallSouth" unique_id=1778437284]
+position = Vector2(1724.25, 1890.0001)
+scale = Vector2(3.462384, 1.3111113)
+texture = ExtResource("4_ytnwx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallSouth" unique_id=114820567]
+position = Vector2(1715, 2207.75)
+shape = SubResource("RectangleShape2D_bdpto")
+
+[node name="WallEast" type="StaticBody2D" parent="." unique_id=2052324094]
+
+[node name="Sprite2D" type="Sprite2D" parent="WallEast" unique_id=1860781376]
+position = Vector2(2967, 1142)
+scale = Vector2(1, 4.162963)
+texture = ExtResource("5_627vu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallEast" unique_id=1235911477]
+position = Vector2(3272.25, 1129)
+shape = SubResource("RectangleShape2D_s71eb")
+
+[node name="WallWest" type="StaticBody2D" parent="." unique_id=418615974]
+
+[node name="Sprite2D" type="Sprite2D" parent="WallWest" unique_id=1674691216]
+position = Vector2(427, 1117.0001)
+scale = Vector2(1, 4.1814814)
+texture = ExtResource("6_wpd8p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallWest" unique_id=1111815190]
+position = Vector2(117.5, 1116)
+shape = SubResource("RectangleShape2D_fxeo1")
+
+[node name="Doors" type="Node2D" parent="." unique_id=375086793]
+
+[node name="South" parent="Doors" unique_id=2100583461 instance=ExtResource("7_vcudl")]
+position = Vector2(1668, 2138)
+
+[node name="West" parent="Doors" unique_id=745601546 instance=ExtResource("7_vcudl")]
+position = Vector2(229, 1230)
+
+[node name="CharacterBody2D" parent="." unique_id=397432186 instance=ExtResource("8_h2onw")]
+position = Vector2(721, 541)
+
+[node name="CharacterBody2D2" parent="." unique_id=958104160 instance=ExtResource("8_h2onw")]
+position = Vector2(2917, 554)
+
+[node name="CharacterBody2D3" parent="." unique_id=383874963 instance=ExtResource("8_h2onw")]
+position = Vector2(2822, 1791)
+
+[node name="CharacterBody2D4" parent="." unique_id=170785754 instance=ExtResource("8_h2onw")]
+position = Vector2(723, 1778.0001)
+
+[node name="RigidBody2D" parent="." unique_id=1456547942 instance=ExtResource("9_fehuh")]
+position = Vector2(1676, 1230)
+scale = Vector2(4, 4)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1998167743]
+
+[node name="South" type="Marker2D" parent="Node2D" unique_id=1751890157]
+position = Vector2(1668, 1880)
+
+[node name="West" type="Marker2D" parent="Node2D" unique_id=1410153333]
+position = Vector2(538, 1230)
+
+[node name="default" type="Marker2D" parent="Node2D" unique_id=361669858]
+position = Vector2(538, 1230)

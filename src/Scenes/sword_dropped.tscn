@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bwv81gur45wvt"]
+
+[ext_resource type="Texture2D" uid="uid://brltywjk0tung" path="res://src/Sprites/Sword_Pickup.png" id="1_n50hv"]
+[ext_resource type="Script" uid="uid://13gf3p2uepsk" path="res://src/scripts/Dropped_Weapon.gd" id="1_pdtv2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ujgnp"]
+size = Vector2(427.5, 401.50006)
+
+[node name="SwordDropped" type="Area2D" unique_id=1342322163]
+scale = Vector2(0.8, 0.8)
+collision_layer = 15
+collision_mask = 15
+script = ExtResource("1_pdtv2")
+weaponDataPath = "res://src/scripts/sword.tres"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1496717135]
+position = Vector2(17.49997, -106.75)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_ujgnp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1632467868]
+texture = ExtResource("1_n50hv")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

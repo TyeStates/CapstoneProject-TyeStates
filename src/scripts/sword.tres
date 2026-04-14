@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="weapon_Res" format=3 uid="uid://cayidwt1l78y7"]
+
+[ext_resource type="PackedScene" uid="uid://co75mkeei4mku" path="res://src/Scenes/sword_alt_attack.tscn" id="1_bpus4"]
+[ext_resource type="Script" uid="uid://bi4t0wtdnsg3f" path="res://src/scripts/weapon_Res.gd" id="1_ufohs"]
+[ext_resource type="PackedScene" uid="uid://cdi73i1ed712u" path="res://src/Scenes/sword_attack.tscn" id="2_qe5xg"]
+[ext_resource type="PackedScene" uid="uid://bwv81gur45wvt" path="res://src/Scenes/sword_dropped.tscn" id="3_bpus4"]
+[ext_resource type="PackedScene" uid="uid://coi1q670o1u5v" path="res://src/Scenes/Sword_held.tscn" id="4_ymrcg"]
+
+[resource]
+script = ExtResource("1_ufohs")
+attack_scene = ExtResource("2_qe5xg")
+alt_attack_scene = ExtResource("1_bpus4")
+base_dmg = 20
+tba = 0.6
+AttackRange = 300.0
+WType = "sword"
+droppedScene = ExtResource("3_bpus4")
+heldScene = ExtResource("4_ymrcg")
+alt_tba = 1.0
+metadata/_custom_type_script = "uid://bi4t0wtdnsg3f"

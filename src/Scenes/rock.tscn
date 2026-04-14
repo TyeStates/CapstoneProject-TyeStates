@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c5wqrfk5hojni"]
+
+[ext_resource type="Texture2D" uid="uid://vy8e4ebsucee" path="res://src/Sprites/rock_ph_1.png" id="1_e5u86"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b4pii"]
+size = Vector2(189, 240)
+
+[node name="RigidBody2D" type="StaticBody2D" unique_id=1456547942]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=111850982]
+position = Vector2(34, 33)
+texture = ExtResource("1_e5u86")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=49741332]
+visible = false
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_b4pii")

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://e4ki8o21vsca"]
+
+[ext_resource type="Script" uid="uid://cxnuc1thgaroc" path="res://batLegacy.gd" id="1_0yqcq"]
+[ext_resource type="Texture2D" uid="uid://doxqpggu66vi1" path="res://src/Sprites/bat.png" id="2_r1nnw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0yqcq"]
+size = Vector2(277, 194)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jr3xf"]
+size = Vector2(274, 191)
+
+[node name="Bat" type="CharacterBody2D" unique_id=397432186]
+scale = Vector2(0.6, 0.6)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_0yqcq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1349144876]
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=962784708]
+position = Vector2(3.5, 21)
+shape = SubResource("RectangleShape2D_0yqcq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1354909429]
+position = Vector2(-14, 75)
+texture = ExtResource("2_r1nnw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1024321737]
+visible = false
+position = Vector2(0, 17.5)
+shape = SubResource("RectangleShape2D_jr3xf")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]

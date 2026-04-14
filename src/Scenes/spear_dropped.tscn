@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b2k6hspic8o55"]
+
+[ext_resource type="Script" uid="uid://13gf3p2uepsk" path="res://src/scripts/Dropped_Weapon.gd" id="1_hsmuo"]
+[ext_resource type="Texture2D" uid="uid://brl2tm7vw2hkg" path="res://src/Sprites/Spear_dropped.png" id="1_l82l2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l82l2"]
+size = Vector2(301.25006, 265)
+
+[node name="Area2D" type="Area2D" unique_id=1282274118]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_hsmuo")
+weaponDataPath = "res://src/scripts/spear.tres"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=686741242]
+position = Vector2(19, 23)
+texture = ExtResource("1_l82l2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=270193959]
+position = Vector2(-4.375006, -22.499987)
+scale = Vector2(0.9999995, 0.9999995)
+shape = SubResource("RectangleShape2D_l82l2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://coi1q670o1u5v"]
+
+[ext_resource type="Texture2D" uid="uid://cu3fxcpq2xxes" path="res://src/Sprites/Sword_Held.png" id="1_1j14k"]
+[ext_resource type="Script" uid="uid://culdfn5q5683y" path="res://src/scripts/weapon.gd" id="1_x04n7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hcam2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1j14k")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1239019487]
+script = ExtResource("1_x04n7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=287080557]
+position = Vector2(52, 0)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_hcam2")

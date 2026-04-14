@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://gv4ikabue6vx"]
+
+[ext_resource type="Script" uid="uid://cjvqm1qwpcrio" path="res://src/scripts/player.gd" id="1_f8bxg"]
+[ext_resource type="Resource" uid="uid://5lim21wj52qm" path="res://src/scripts/spear.tres" id="2_f8bxg"]
+[ext_resource type="Texture2D" uid="uid://5c0g0f1wxubi" path="res://src/Sprites/Player_fin_rf.png" id="2_nuidu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_630vu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nuidu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nuidu"]
+radius = 26.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2130882474 groups=["player"]]
+process_mode = 1
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_f8bxg")
+defaultWeapon = ExtResource("2_f8bxg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1741935041]
+position = Vector2(-1.9073486e-06, 0)
+scale = Vector2(0.39814812, 0.40185183)
+sprite_frames = SubResource("SpriteFrames_630vu")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=892751702]
+zoom = Vector2(0.3, 0.3)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=148029427]
+
+[node name="Control" type="Control" parent="Camera2D/CanvasLayer" unique_id=665600512]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_right = -112.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="hpDisplay" type="Label" parent="Camera2D/CanvasLayer/Control" unique_id=496477294]
+layout_mode = 0
+offset_right = 62.0
+offset_bottom = 23.0
+text = "100/100"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2078531744]
+position = Vector2(2, -2)
+shape = SubResource("CircleShape2D_nuidu")
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=1978117941]
+scale = Vector2(0.8, 0.8)

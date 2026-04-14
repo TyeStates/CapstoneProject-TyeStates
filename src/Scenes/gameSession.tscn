@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dxk3awkuwpthe"]
+
+[ext_resource type="Script" uid="uid://bkjm2f41d75i2" path="res://src/scripts/game_Session.gd" id="1_gfdbo"]
+[ext_resource type="PackedScene" uid="uid://gv4ikabue6vx" path="res://src/Scenes/player.tscn" id="2_asiy4"]
+[ext_resource type="PackedScene" uid="uid://b2od2rgsn6hqs" path="res://src/Scenes/Menus/PauseMenu.tscn" id="3_asiy4"]
+[ext_resource type="PackedScene" uid="uid://cb6psx10o7v6s" path="res://src/Scenes/Menus/EndMenu.tscn" id="4_tbwjm"]
+
+[node name="gameSession" type="Node2D" unique_id=1039342450]
+process_mode = 3
+script = ExtResource("1_gfdbo")
+
+[node name="RoomContainer" type="Node2D" parent="." unique_id=2129791019]
+process_mode = 1
+
+[node name="Player" parent="." unique_id=2130882474 instance=ExtResource("2_asiy4")]
+scale = Vector2(4, 4)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=279997846]
+process_mode = 2
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=136576021 instance=ExtResource("3_asiy4")]
+scale = Vector2(1, 1)
+size_flags_horizontal = 1
+size_flags_vertical = 1
+
+[node name="EndMenu" parent="CanvasLayer" unique_id=1956219685 instance=ExtResource("4_tbwjm")]
+visible = false

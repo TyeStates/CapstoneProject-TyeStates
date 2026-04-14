@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cho85d14wra5g"]
+
+[ext_resource type="Texture2D" uid="uid://brsn2qbgc2fxk" path="res://src/Sprites/pit.png" id="1_fylxu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6v7n"]
+size = Vector2(183, 192)
+
+[node name="Pit" type="StaticBody2D" unique_id=504232492]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=387936246]
+position = Vector2(-15, 27)
+texture = ExtResource("1_fylxu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1910781642]
+visible = false
+position = Vector2(6.5, 5)
+shape = SubResource("RectangleShape2D_q6v7n")

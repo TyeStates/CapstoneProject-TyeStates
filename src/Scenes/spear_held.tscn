@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://pnaoqaj7lv71"]
+
+[ext_resource type="Script" uid="uid://culdfn5q5683y" path="res://src/scripts/weapon.gd" id="1_61hul"]
+[ext_resource type="Texture2D" uid="uid://7av78shxr1xi" path="res://src/Sprites/Spear.png" id="1_qw6ak"]
+
+[node name="SpearHeld" type="Node2D" unique_id=1064220629]
+script = ExtResource("1_61hul")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1247563068]
+position = Vector2(18.000006, 57)
+rotation = 0.62133723
+scale = Vector2(0.4, 0.568)
+texture = ExtResource("1_qw6ak")

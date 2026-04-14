@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://botvftfdddlfp"]
+
+[ext_resource type="Script" uid="uid://bw4ttqjinydyj" path="res://src/scripts/Door.gd" id="1_jnmo3"]
+[ext_resource type="Texture2D" uid="uid://dantvrevktf2b" path="res://src/Sprites/Door.png" id="2_cdsxo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jnmo3"]
+radius = 137.26616
+
+[node name="Area2D" type="Area2D" unique_id=2100583461]
+collision_layer = 15
+collision_mask = 15
+script = ExtResource("1_jnmo3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=712340742]
+position = Vector2(1, 48)
+texture = ExtResource("2_cdsxo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=550219206]
+shape = SubResource("CircleShape2D_jnmo3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

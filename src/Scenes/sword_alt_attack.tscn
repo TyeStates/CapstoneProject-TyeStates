@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://co75mkeei4mku"]
+
+[ext_resource type="Script" uid="uid://dqvba1qfsknxi" path="res://src/scripts/Sword_Alt_attack.gd" id="1_fdi0p"]
+[ext_resource type="Texture2D" uid="uid://dy6nx4w72x7ta" path="res://src/Sprites/Sword_attack_Alt.png" id="1_ukbfh"]
+
+[sub_resource type="Animation" id="Animation_nesgi"]
+resource_name = "Sword_Alt_attack"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.96666664, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"_enableHitbox"
+}, {
+"args": [""],
+"method": &"_AnimationEnd"
+}, {
+"args": [],
+"method": &"_disableHitbox"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ukbfh"]
+_data = {
+&"Sword_Alt_attack": SubResource("Animation_nesgi")
+}
+
+[node name="SwordAltAttack" type="Node2D" unique_id=1467520889]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_fdi0p")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1756272896]
+position = Vector2(6, 2)
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1121275550]
+polygon = PackedVector2Array(221, -2, 215, -74, 172, -152, 69, -222, -4, -235, -94, -214, -145, -186, -186, -149, -227, -96, -242, -21, -220, 93, -141, 185, -17, 226, 125, 189, 198, 101, 219, 22, 121.499985, -21.999998, 108, 52, 52, 114, -2, 127, -79, 104, -130, 41, -139, -8, -111, -96, -64, -126, -10, -147, 78, -115, 114, -59, 118.999985, -31.999996)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=759917364]
+libraries/ = SubResource("AnimationLibrary_ukbfh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=149775951]
+position = Vector2(5.5, 8.500008)
+scale = Vector2(1, 1.142)
+texture = ExtResource("1_ukbfh")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]

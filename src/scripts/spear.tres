@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="weapon_Res" format=3 uid="uid://5lim21wj52qm"]
+
+[ext_resource type="PackedScene" uid="uid://bd5tkxbl5nuv0" path="res://src/Scenes/spear_alt_attack.tscn" id="1_0d78w"]
+[ext_resource type="Script" uid="uid://bi4t0wtdnsg3f" path="res://src/scripts/weapon_Res.gd" id="1_1c73e"]
+[ext_resource type="PackedScene" uid="uid://b2k6hspic8o55" path="res://src/Scenes/spear_dropped.tscn" id="1_pclvy"]
+[ext_resource type="PackedScene" uid="uid://4pqund3nukl7" path="res://src/Scenes/spear_attack.tscn" id="2_wdg6e"]
+[ext_resource type="PackedScene" uid="uid://pnaoqaj7lv71" path="res://src/Scenes/spear_held.tscn" id="4_103ug"]
+
+[resource]
+script = ExtResource("1_1c73e")
+attack_scene = ExtResource("2_wdg6e")
+alt_attack_scene = ExtResource("1_0d78w")
+base_dmg = 20
+tba = 0.5
+AttackRange = 350.0
+WType = "Spear"
+droppedScene = ExtResource("1_pclvy")
+heldScene = ExtResource("4_103ug")
+alt_tba = 1.5
+metadata/_custom_type_script = "uid://bi4t0wtdnsg3f"

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://j5lk4xmfrr65"]
+
+[ext_resource type="Texture2D" uid="uid://bqxal854ilvs3" path="res://src/Sprites/Knight.png" id="1_jxh1d"]
+[ext_resource type="Script" uid="uid://cgy88mlsklm3l" path="res://src/scripts/KnightScript.gd" id="1_u8smt"]
+[ext_resource type="Script" uid="uid://bi4t0wtdnsg3f" path="res://src/scripts/weapon_Res.gd" id="2_8gpw6"]
+[ext_resource type="Resource" uid="uid://cayidwt1l78y7" path="res://src/scripts/sword.tres" id="3_ai046"]
+[ext_resource type="Resource" uid="uid://5lim21wj52qm" path="res://src/scripts/spear.tres" id="4_ai046"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ii6qd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jxh1d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b5253"]
+radius = 28.333332
+height = 60.0
+
+[node name="characterBody2D" type="CharacterBody2D" unique_id=321392863]
+script = ExtResource("1_u8smt")
+meleeWeapons = Array[ExtResource("2_8gpw6")]([ExtResource("3_ai046"), ExtResource("4_ai046")])
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1041726619]
+position = Vector2(-9.999996, -3.3333302)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_ii6qd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1196538206]
+position = Vector2(4.7683716e-07, -1.6666641)
+shape = SubResource("CapsuleShape2D_b5253")
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=2106893531]
+scale = Vector2(2, 2)

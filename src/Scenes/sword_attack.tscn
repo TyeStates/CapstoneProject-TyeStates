@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cdi73i1ed712u"]
+
+[ext_resource type="Texture2D" uid="uid://3ii0qanpito" path="res://src/Sprites/Sword_attack.png" id="1_eybmm"]
+[ext_resource type="Script" uid="uid://dtqcwnllynflt" path="res://src/scripts/sword_attack.gd" id="1_wi88f"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_wi88f"]
+points = PackedVector2Array(-109.5, 50.499992, -112, 149, -22, 120, 28, 49, 40.499985, -31.999998, 11, -104, -40, -151, -120, -171, -114.5, -89.49999, -54.500008, -54.499996, -47.000008, 20.499998)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wi88f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_eybmm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_wi88f"]
+resource_name = "Sword_attack"
+length = 0.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"_ready"
+}, {
+"args": [],
+"method": &"_enableHitbox"
+}, {
+"args": [""],
+"method": &"_AnimationEnd"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_fpr88"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pc1df"]
+_data = {
+&"Sword_attack": SubResource("Animation_wi88f"),
+&"new_animation": SubResource("Animation_fpr88")
+}
+
+[node name="SwordAttack" type="Node2D" unique_id=146250148]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_wi88f")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=137781596]
+position = Vector2(6, 2)
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2126407289]
+position = Vector2(111, 25)
+shape = SubResource("ConvexPolygonShape2D_wi88f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=588155773]
+position = Vector2(35.00006, 3.0000038)
+rotation = -3.1415927
+scale = Vector2(1.1488603, 1.2739033)
+sprite_frames = SubResource("SpriteFrames_wi88f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=488347558]
+libraries/ = SubResource("AnimationLibrary_pc1df")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://duvrqcsmwlxpe"]
+
+[ext_resource type="Script" uid="uid://btm4qbj0havax" path="res://src/scripts/SkeletonScript.gd" id="1_o7njk"]
+[ext_resource type="Script" uid="uid://bi4t0wtdnsg3f" path="res://src/scripts/weapon_Res.gd" id="2_1b5em"]
+[ext_resource type="Texture2D" uid="uid://0470ikkf3k7r" path="res://src/Sprites/Skeleton.png" id="2_yewpk"]
+[ext_resource type="Resource" uid="uid://cayidwt1l78y7" path="res://src/scripts/sword.tres" id="3_k8ew4"]
+[ext_resource type="Resource" uid="uid://5lim21wj52qm" path="res://src/scripts/spear.tres" id="4_lkfwk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c82qo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yewpk")
+}],
+"loop": true,
+"name": &"Ready attack",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yewpk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26ai1"]
+size = Vector2(47.272728, 41.212124)
+
+[node name="Skeleton" type="CharacterBody2D" unique_id=807708114]
+scale = Vector2(3.3, 3.3)
+script = ExtResource("1_o7njk")
+meleeWeapons = Array[ExtResource("2_1b5em")]([ExtResource("3_k8ew4"), ExtResource("4_lkfwk")])
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2051639660]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_c82qo")
+animation = &"Ready attack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=290598618]
+position = Vector2(5.7798445e-07, 2.424243)
+shape = SubResource("RectangleShape2D_26ai1")
+debug_color = Color(0.9438, 0.21881887, 0.25192428, 0.41960785)
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=825780885]
+scale = Vector2(2, 2)
